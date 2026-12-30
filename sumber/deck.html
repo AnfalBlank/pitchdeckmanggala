@@ -1,0 +1,259 @@
+<!DOCTYPE html>
+<html lang="id"><head><meta charset="utf-8"><title>Pitch deck UjianKu</title>
+<meta name="claude:search" content="Deck presentasi interaktif berbahasa Indonesia untuk UjianKu, platform ujian online sekolah. Berisi 15 slide dengan simulasi ujian, kalkulator jam koreksi, simulasi anti-curang, grafik nilai, dan penyusun permintaan penawaran. Tampilannya biru, navy, dan kuning dengan tangkapan layar di laptop dan HP.">
+<meta name="viewport" content="width=device-width,initial-scale=1,minimum-scale=1">
+<style>
+@font-face{font-family:PJ;src:url({{font}}) format("woff2");font-weight:200 800}
+:root{color-scheme:light;--navy:#0b1f5c;--deep:#07123c;--blue:#1553d6;--sky:#4a9df0;--yel:#ffb52e;--ice:#e6f0ff;--ice2:#cfe1ff;--ink:#10204f;--mut:#435384;--ok:#0f7a4b;--bad:#b3261e}
+*{box-sizing:border-box;margin:0}html,body{height:100%;overflow:hidden;background:#050d2c;font-family:PJ,"Segoe UI",Arial,sans-serif;color:var(--ink)}
+button,input{font:inherit;color:inherit}button{cursor:pointer;border:0;background:none;text-align:left}
+:focus-visible{outline:5px solid var(--yel);outline-offset:4px}.y :focus-visible{outline-color:var(--blue)}
+#stage{position:absolute;left:50%;top:50%;width:1920px;height:1080px;transform-origin:0 0;overflow:hidden}
+section{position:absolute;inset:0;padding:104px 120px;overflow:hidden;visibility:hidden;opacity:0;transition:opacity .35s,visibility 0s .35s}
+section.on{visibility:visible;opacity:1;transition:opacity .35s}
+.n{background:var(--deep);color:#fff}.b{background:var(--blue);color:#fff}.i{background:var(--ice)}.y{background:var(--yel);color:#1c1503}
+h1{font-size:124px;line-height:1.03;letter-spacing:-.045em;font-weight:800}h2{font-size:80px;line-height:1.06;letter-spacing:-.038em;font-weight:800;text-wrap:balance}h3{font-size:36px;line-height:1.22;letter-spacing:-.02em;font-weight:700}
+p,li{font-size:31px;line-height:1.45;font-weight:500}.sm{font-size:25px;line-height:1.4}.mut{color:var(--mut)}.n .mut{color:#b5c5f2}.b .mut{color:#dce7ff}.y .mut{color:#4d3a08}
+.abs{position:absolute}.row{display:flex;align-items:center}.bt{display:inline-flex;align-items:center;justify-content:center;gap:12px;min-height:76px;padding:0 38px;border-radius:20px;background:var(--blue);color:#fff;font-size:29px;font-weight:700;transition:transform .15s,background .15s}.bt:hover{background:#0f46ba}.bt:active{transform:scale(.97)}.bt.w{background:#fff;color:var(--navy)}.bt.w:hover{background:#e8f0ff}.bt.yy{background:var(--yel);color:#1c1503}.bt.yy:hover{background:#ffc454}.bt:disabled{opacity:.45;cursor:default}
+/* gerak masuk */
+@keyframes up{from{opacity:0;transform:translateY(46px)}}@keyframes side{from{opacity:0;transform:translateX(120px)}}@keyframes pop{from{opacity:0;transform:scale(.9)}}
+.on .u{animation:up .7s cubic-bezier(.16,1,.3,1) both;animation-delay:calc(var(--d,0)*90ms)}.on .sd{animation:side .9s cubic-bezier(.16,1,.3,1) both;animation-delay:calc(var(--d,0)*90ms)}
+/* perangkat */
+.lap{position:relative;padding:16px 16px 18px;background:#0b0f1c;border-radius:24px 24px 6px 6px;box-shadow:inset 0 0 0 2px #6d7890,0 40px 70px #04103a55}.lap .s{position:relative;overflow:hidden;border-radius:9px;aspect-ratio:1800/1125;background:#eaf4ff}.lap .s img{position:absolute;inset:0;width:100%;display:block}
+.lap:after{content:"";position:absolute;left:-5.5%;right:-5.5%;top:100%;height:26px;border-radius:4px 4px 30px 30px;background:linear-gradient(#eef2f9,#aeb8cb 60%,#7f8aa0)}
+.fon{position:relative;padding:13px;border-radius:62px;background:#0b0f1c;box-shadow:inset 0 0 0 3px #7a859c,0 36px 60px #04103a66}.fon>.s{position:relative;overflow:hidden;border-radius:50px;background:#f6faff;height:100%}.fon img{display:block;width:100%}
+.isl{position:absolute;z-index:3;left:50%;top:11px;width:28%;height:27px;margin-left:-14%;border-radius:20px;background:#0b0f1c}
+/* tab */
+.tabs{display:grid;gap:14px}.tab{padding:26px 32px;border-radius:24px;background:#fff8;transition:background .2s,color .2s;width:100%}.tab p{color:var(--mut);margin-top:6px;font-size:26px}.tab:hover{background:#fff}.tab[aria-selected=true]{background:var(--navy);color:#fff}.tab[aria-selected=true] p{color:#c9d7ff}
+.pil{background:#fff6;color:inherit}.pil:hover{background:#fff9}.pil[aria-selected=true]{background:var(--navy);color:#fff}.b .pil{background:#ffffff26;color:#fff}.b .pil[aria-selected=true]{background:#fff;color:var(--navy)}
+.wh .mut,.app .mut,#cur .mut{color:var(--mut)}.dkk .mut{color:#b5c5f2}.dkk .fld{margin-top:8px;background:#ffffff14;border-color:#ffffff44;color:#fff}.dkk .fld::placeholder{color:#b5c5f2}
+/* geser */
+.sl{display:grid;gap:12px}.sl div{display:flex;justify-content:space-between;align-items:baseline;font-size:30px;font-weight:600}.sl b{font-size:44px;font-weight:800;font-variant-numeric:tabular-nums}
+input[type=range]{appearance:none;width:100%;height:52px;background:none;cursor:pointer;--c:var(--navy)}input[type=range]::-webkit-slider-runnable-track{height:14px;border-radius:9px;background:linear-gradient(90deg,var(--c) var(--p,50%),#0002 var(--p,50%))}input[type=range]::-webkit-slider-thumb{appearance:none;width:46px;height:46px;margin-top:-16px;border-radius:50%;background:#fff;border:9px solid var(--c);box-shadow:0 5px 14px #0003}
+input[type=range]::-moz-range-track{height:14px;border-radius:9px;background:#0002}input[type=range]::-moz-range-progress{height:14px;border-radius:9px;background:var(--c)}input[type=range]::-moz-range-thumb{width:28px;height:28px;border-radius:50%;background:#fff;border:9px solid var(--c)}
+.b input[type=range]{--c:var(--yel)}.b input[type=range]::-webkit-slider-runnable-track{background:linear-gradient(90deg,var(--c) var(--p,50%),#fff4 var(--p,50%))}
+.fld{width:100%;height:84px;padding:0 28px;border-radius:20px;border:3px solid #ffffff44;background:#ffffff14;font-size:32px;font-weight:600}.fld::placeholder{color:#b5c5f2;opacity:1}.y .fld{background:#fff;border-color:#fff;color:var(--ink)}.y .fld::placeholder{color:#6b6350}
+/* layar ujian tiruan */
+.app{height:100%;padding:62px 24px 24px;display:flex;flex-direction:column;gap:16px;color:var(--ink)}.app p{font-size:25px;line-height:1.38}.app .top{display:flex;justify-content:space-between;align-items:center;font-size:21px;font-weight:700}.app .card{background:#fff;border-radius:24px;padding:24px;border:2px solid #dfe9fb;display:grid;gap:12px}
+.op{display:flex;align-items:center;gap:14px;width:100%;min-height:64px;padding:9px 15px;border-radius:17px;border:2.5px solid #dbe5f7;background:#fff;font-size:24px;font-weight:600}.op i{font-style:normal;flex:none;width:40px;height:40px;border-radius:12px;background:#e9f0fc;display:grid;place-items:center;font-weight:800;font-size:21px}.op.on,.op.hit{border-color:var(--blue);background:#edf4ff}.op.on i,.op.hit i{background:var(--blue);color:#fff}
+.app .bt{padding:0 10px;min-height:66px;font-size:25px;border-radius:17px;width:100%}.app input{width:100%;height:76px;border:3px solid #c7d6f2;border-radius:17px;text-align:center;font-size:34px;font-weight:800;letter-spacing:.1em;background:#fff;text-transform:uppercase}
+/* navigasi */
+#nav{position:absolute;left:0;right:0;bottom:0;height:62px;display:flex;align-items:center;gap:6px;padding:0 26px;z-index:20;color:#fff;opacity:.0;transition:opacity .25s;background:linear-gradient(#050d2c00,#050d2cd9)}body:hover #nav.hid{opacity:0}#nav.sh,#nav:focus-within{opacity:1}#nav button{min-width:48px;height:44px;padding:0 15px;border-radius:12px;font-size:20px;font-weight:700;color:#fff}#nav button:hover{background:#fff3}#nav span{margin-right:auto;font-size:20px;font-weight:600}
+#bar{position:absolute;left:0;bottom:0;height:7px;background:var(--yel);z-index:21;transition:width .4s}.y~#x,#bar.dk{background:var(--blue)}
+#ov{position:fixed;inset:0;z-index:40;background:#050d2cf5;padding:4vw;overflow:auto;display:none;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:16px;align-content:start}#ov.on{display:grid}#ov button{padding:22px;min-height:110px;border-radius:16px;background:#1a2b68;color:#fff;font-size:clamp(17px,1.35vw,32px);font-weight:700;line-height:1.3}#ov button:hover,#ov button.cur{background:var(--blue)}#ov small{display:block;font-size:.75em;color:#b5c5f2;margin-bottom:7px}
+#nt{position:fixed;left:0;right:0;bottom:0;z-index:30;background:#fff;color:var(--ink);padding:22px 30px 26px;font-size:clamp(17px,1.2vw,28px);line-height:1.5;display:none;box-shadow:0 -10px 40px #0005;max-height:42vh;overflow:auto}#nt.on{display:block}#nt b{display:block;margin-bottom:4px}
+aside{display:none}
+.pr{display:none}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+@media print{@page{size:1920px 1080px;margin:0}html,body{height:auto;overflow:visible;background:#fff}#stage{position:static;transform:none!important;width:1920px;height:auto;overflow:visible}section{position:relative;inset:auto;width:1920px;height:1080px;visibility:visible;opacity:1;break-after:page;break-inside:avoid}*{animation:none!important;transition:none!important;-webkit-print-color-adjust:exact;print-color-adjust:exact}#nav,#bar,#ov,#nt,.np{display:none!important}.pr{display:block}.lap,.fon{box-shadow:inset 0 0 0 2px #6d7890!important}}
+</style></head><body>
+<main id="stage">
+
+<section class="n" data-t="Pembuka">
+<div class="abs" style="width:1500px;height:1500px;border-radius:50%;background:var(--blue);left:1010px;top:-190px"></div>
+<div class="abs" style="left:120px;top:104px;width:960px">
+<div class="row u" style="gap:22px;font-size:44px;font-weight:800;letter-spacing:-.03em"><img src="{{icon.png}}" alt="" width="104" height="104">UjianKu</div>
+<h1 class="u" style="--d:1;margin-top:64px;width:900px">Ujian selesai, nilai langsung jadi.</h1>
+<p class="u mut" style="--d:2;margin-top:30px;font-size:36px;width:760px">Platform ujian online untuk sekolah, dari menyusun soal sampai laporan nilai.</p>
+<div class="u" style="--d:3;margin-top:46px;width:700px"><label for="sek" class="sm mut" style="display:block;margin-bottom:12px">Disiapkan untuk</label><input id="sek" class="fld" placeholder="Ketik nama sekolah" autocomplete="off" maxlength="48"></div>
+</div>
+<div class="abs sd" style="--d:2;left:1080px;top:226px;width:1010px"><div class="lap"><div class="s"><img src="{{l-dashboard.jpg}}" alt="Dashboard guru UjianKu"></div></div></div>
+<div class="abs sd" style="--d:4;left:1010px;top:446px;width:270px"><div class="fon" style="border-radius:46px;padding:10px"><div class="s" style="border-radius:37px;padding-top:20px"><img src="{{p-beranda.jpg}}" alt="Beranda siswa di HP"></div></div></div>
+<aside>Ketik nama sekolah di kotak sebelum rapat dimulai. Nama itu muncul lagi di slide penutup. Buka dengan satu pertanyaan: "Setelah ujian selesai, berapa lama sampai nilainya siap dibagikan?"</aside></section>
+
+<section class="y" data-t="Jam koreksi">
+<h2 class="u" style="width:800px;font-size:72px">Berapa jam seorang guru habis untuk mengoreksi?</h2>
+<div class="abs u" style="--d:1;left:120px;top:384px;width:740px;display:grid;gap:20px">
+<label class="sl"><div>Siswa per kelas<b id="k1o"></b></div><input type="range" id="k1" min="10" max="40" value="32"></label>
+<label class="sl"><div>Kelas yang diajar<b id="k2o"></b></div><input type="range" id="k2" min="1" max="12" value="5"></label>
+<label class="sl"><div>Menit koreksi per lembar<b id="k3o"></b></div><input type="range" id="k3" min="1" max="10" value="3"></label>
+<label class="sl"><div>Ujian per semester<b id="k4o"></b></div><input type="range" id="k4" min="1" max="10" value="4"></label></div>
+<div class="abs sd" style="--d:2;left:980px;top:0;width:940px;height:1080px;background:var(--deep);color:#fff;padding:250px 90px 0">
+<div class="row" style="align-items:baseline;gap:26px"><div id="jam" style="font-size:290px;line-height:.86;font-weight:800;letter-spacing:-.06em;font-variant-numeric:tabular-nums"></div><div style="font-size:52px;font-weight:700">jam</div></div>
+<p style="margin-top:36px;color:#dfe8ff" id="hari"></p>
+<div id="krt" style="display:flex;flex-wrap:wrap;gap:9px;margin-top:44px;height:236px;overflow:hidden;align-content:flex-start" aria-hidden="true"></div>
+<p class="sm" style="color:#b5c5f2;margin-top:22px" id="krtk"></p></div>
+<aside>Minta satu guru di ruangan menyebutkan angkanya sendiri, lalu geser. Semua hasil dihitung dari angka mereka, bukan statistik dari kami. Sambung ke slide berikutnya: soal objektif dinilai otomatis di UjianKu, sedangkan esai tetap dinilai guru.</aside></section>
+
+<section class="i" data-t="Alur kerja">
+<h2 class="u">Satu alur, dari soal sampai laporan</h2>
+<div class="tabs abs u" style="--d:1;left:120px;top:262px;width:600px" role="tablist" id="alur"></div>
+<div class="abs sd" style="--d:2;left:810px;top:262px;width:1010px"><div class="lap"><div class="s" id="alurs"></div></div></div>
+<aside>Klik tiap langkah untuk mengganti layar. Semua gambar adalah tampilan asli sistem, dengan sekolah dan siswa contoh. Cukup 30 detik per langkah, karena setelah ini mereka mencoba sendiri.</aside></section>
+
+<section class="b" data-t="Coba ujian">
+<div class="abs" style="left:120px;top:104px;width:620px"><h2 class="u">Coba jadi siswanya</h2>
+<p class="u mut" style="--d:1;margin-top:28px">Masukkan token, jawab tiga soal, lalu kumpulkan. Coba juga putuskan internetnya di tengah jalan.</p>
+<div class="u" style="--d:2;margin-top:44px"><div class="sm mut">Token ujian</div><div style="font-size:112px;font-weight:800;letter-spacing:.09em;line-height:1.15">COBA12</div></div>
+<div class="u row np" style="--d:3;gap:18px;margin-top:40px;flex-wrap:wrap"><button class="bt w" id="net">Putuskan internet</button><button class="bt" id="ulang" style="background:#0b3a9e">Ulangi</button></div></div>
+<div class="abs sd" style="--d:1;left:800px;top:74px;width:456px;height:934px"><div class="fon" style="height:100%"><div class="isl"></div><div class="s"><div class="app" id="hp"></div></div></div></div>
+<div class="abs sd wh" style="--d:3;left:1330px;top:240px;width:490px;background:#fff;color:var(--ink);border-radius:32px;padding:36px"><h3>Yang dilihat guru</h3><div id="gr" style="margin-top:22px;display:grid;gap:20px"></div></div>
+<aside>Serahkan mouse atau laptop ke salah satu peserta. Jika internet diputus, jawaban tetap tersimpan di perangkat dan baru muncul di layar guru setelah tersambung lagi. Begitu juga cara kerja sistem aslinya. Ini simulasi, jadi tidak ada data yang dikirim ke mana pun.</aside></section>
+
+<section class="i" data-t="Urutan acak">
+<div class="row" style="justify-content:space-between"><h2 class="u">Soal sama, urutannya berbeda</h2><button class="bt u np" id="acak">Acak lagi</button></div>
+<div class="abs" id="tiga" style="left:120px;right:120px;top:262px;display:grid;grid-template-columns:repeat(3,1fr);gap:44px"></div>
+<p class="abs u mut" style="--d:4;left:120px;bottom:84px;width:1500px">Guru juga bisa mengambil sebagian soal secara acak dari bank soal, sehingga tiap siswa mendapat soal yang berbeda.</p>
+<aside>Tekan Acak lagi dua atau tiga kali dan minta peserta mengikuti posisi jawaban Newton. Pesannya: menyontek "nomor 1 jawabannya A" tidak lagi berguna.</aside></section>
+
+<section class="n" data-t="Anti-curang">
+<div class="abs" style="left:120px;top:104px;width:640px"><h2 class="u">Pindah tab langsung tercatat</h2>
+<ul class="u" style="--d:1;margin-top:40px;padding:0;list-style:none;display:grid;gap:22px"><li><b>Wajib layar penuh.</b> <span class="mut">Soal tertutup sampai siswa kembali.</span></li><li><b>Salin dan tempel diblokir.</b> <span class="mut">Percobaannya ikut dicatat.</span></li><li><b>Satu akun, satu perangkat.</b> <span class="mut">Perangkat lama dikeluarkan.</span></li><li><b>Batas pelanggaran diatur guru.</b> <span class="mut">Di contoh ini tiga kali.</span></li></ul>
+</div>
+<div class="abs sd" style="--d:2;left:860px;top:112px;width:940px"><div class="lap"><div class="s" id="cur"></div></div></div>
+<div class="abs u np" style="--d:3;left:860px;top:808px;width:940px;display:flex;gap:18px"><button class="bt yy" id="tab">Pindah tab</button><button class="bt w" id="salin">Salin soal</button><button class="bt" id="cu" style="background:#1a2b68">Ulangi</button></div>
+<div class="abs mut sm" id="log" style="left:860px;top:906px;width:940px;height:76px;overflow:hidden"></div>
+<aside>Tekan Pindah tab tiga kali. Pertama peringatan, kedua peringatan terakhir, ketiga jawaban dikumpulkan otomatis. Jujur soal batasnya: browser tidak bisa mencegah HP kedua, jadi pengawas kelas tetap penting. Itu dibahas di Tanya jawab.</aside></section>
+
+<section class="b" data-t="Pantau langsung">
+<div class="abs" style="left:120px;top:104px;width:480px"><h2 class="u" style="font-size:72px">Guru melihat ujian saat berjalan</h2><div class="u" id="pk" style="--d:2;margin-top:44px;min-height:260px"></div><p class="sm mut u" style="--d:3;margin-top:20px">Diperbarui otomatis tiap 10 detik.</p></div>
+<div class="abs sd" style="--d:1;left:690px;top:130px;width:1130px"><div class="lap"><div class="s" id="pant"><img src="{{l-pantau4.jpg}}" alt="Halaman pantau ujian dengan status 20 siswa"></div></div></div>
+<aside>Klik titik kuning di layar satu per satu. Titik yang paling sering ditanyakan: kolom pelanggaran dan tombol tambah waktu untuk siswa yang mengalami kendala.</aside></section>
+
+<section class="i" data-t="Tipe soal">
+<h2 class="u" style="width:1500px">Lima tipe soal, empat dinilai otomatis</h2>
+<div class="tabs abs u" style="--d:1;left:120px;top:262px;width:470px;gap:12px" role="tablist" id="tipe"></div>
+<div class="abs sd" style="--d:2;left:660px;top:262px;width:1140px;height:478px;border-radius:36px;background:#fff;padding:52px 60px" id="tipes"></div>
+<div class="abs u" style="--d:3;left:660px;top:780px;width:1140px;display:grid;grid-template-columns:repeat(3,1fr);gap:44px"><div><h3 style="font-size:32px;white-space:nowrap">Gambar, audio, video</h3><p class="mut sm" style="margin-top:6px">Bisa disisipkan langsung di dalam soal.</p></div><div><h3 style="font-size:32px;white-space:nowrap">Rumus matematika</h3><p class="mut sm" style="margin-top:6px">Ditulis di editor atau ikut saat import.</p></div><div><h3 style="font-size:32px;white-space:nowrap">Import Excel dan Word</h3><p class="mut sm" style="margin-top:6px">Sampai 200 soal sekali unggah, dengan pratinjau.</p></div></div>
+<aside>Klik tiap tipe soal. Tanyakan tipe yang paling sering dipakai di sekolah ini. Tekankan bahwa file soal lama tidak perlu diketik ulang: cukup dipindah ke template Excel atau Word. Gambar di dalam Word belum ikut terbaca, jadi perlu ditambahkan setelah import.</aside></section>
+
+<section class="i" data-t="Laporan nilai" style="background:#fff">
+<h2 class="u">Laporan terbaca begitu nilai lengkap</h2>
+<div class="abs u" style="--d:1;left:120px;top:236px;width:1040px"><div class="row" style="gap:70px" id="ang"></div><div id="grf" style="position:relative;height:392px;margin-top:34px"></div>
+<label class="sl" style="margin-top:22px;width:760px"><div>Geser KKM<b id="kkmo"></b></div><input type="range" id="kkm" min="50" max="90" step="1" value="75"></label></div>
+<div class="abs sd" style="--d:2;left:1250px;top:236px;width:550px;display:grid;gap:30px"><div style="background:var(--yel);border-radius:30px;padding:34px 36px"><h3 id="rem"></h3><p class="sm" style="margin-top:10px;color:#4d3a08">Peserta remedial terisi otomatis dari siswa di bawah KKM dan yang tidak ikut ujian.</p></div>
+<div><h3>Analisis butir soal</h3><p class="mut sm" style="margin-top:4px">Tingkat kesulitan dan daya beda tiap soal, untuk tahu soal mana yang perlu diperbaiki.</p></div><div><h3>Perkembangan kelas dan siswa</h3><p class="mut sm" style="margin-top:4px">Dari satu ujian ke ujian berikutnya.</p></div><div><h3>Unduh Excel atau cetak</h3><p class="mut sm" style="margin-top:4px">Siap dibawa ke rapat atau dibagikan ke wali kelas.</p></div></div>
+<aside>Geser KKM dan tunjukkan bahwa jumlah tuntas dan peserta remedial ikut berubah. Data di grafik adalah 19 nilai contoh. Di sistem, KKM diatur per ujian.</aside></section>
+
+<section class="y" data-t="Manfaat per peran">
+<h2 class="u">Setiap orang mendapat layarnya sendiri</h2>
+<div class="row abs u" style="--d:1;left:120px;top:236px;gap:14px" role="tablist" id="per"></div>
+<div class="abs u" id="pert" style="--d:2;left:120px;top:388px;width:660px"></div>
+<div class="abs sd" id="perg" style="--d:2;left:960px;top:250px;width:860px;height:760px"></div>
+<aside>Pilih peran sesuai peserta yang hadir. Untuk kepala sekolah, mulai dari laporan sekolah. Untuk guru, mulai dari dashboard dan koreksi.</aside></section>
+
+<section class="n" data-t="Keamanan data">
+<div class="abs" style="width:1300px;height:1300px;border-radius:50%;background:#0d1f63;left:-420px;top:-90px"></div>
+<div class="abs u" style="left:120px;top:210px;width:700px"><div style="font-size:236px;line-height:.9;font-weight:800;letter-spacing:-.06em">60/60</div><p style="margin-top:44px;font-size:36px">skenario uji keamanan dan aturan ujian lulus semua.</p><p class="sm mut" style="margin-top:14px">Uji internal otomatis, 28 Desember 2026.</p></div>
+<div class="abs" style="left:960px;top:104px;width:840px"><h2 class="u" style="font-size:68px">Data sekolah Anda hanya untuk sekolah Anda</h2>
+<div style="display:grid;gap:36px;margin-top:56px"><div class="u" style="--d:1"><h3>Terpisah antar sekolah</h3><p class="mut" style="margin-top:6px">Guru sekolah lain tidak bisa membaca soal, siswa, atau nilai Anda. Pembatasannya ada di database.</p></div><div class="u" style="--d:2"><h3>Kunci jawaban tidak ikut terkirim</h3><p class="mut" style="margin-top:6px">Selama ujian, perangkat siswa hanya menerima soal.</p></div><div class="u" style="--d:3"><h3>Data siswa dilindungi</h3><p class="mut" style="margin-top:6px">Kebijakan privasi mengacu pada UU Pelindungan Data Pribadi, termasuk untuk data anak.</p></div></div></div>
+<aside>Angka 60 dari 60 adalah hasil uji internal kami, bukan sertifikasi pihak ketiga. Sampaikan apa adanya jika ditanya. Contoh skenario: siswa mencoba membaca kunci jawaban, guru sekolah lain mencoba membuka nilai, siswa mencoba mengubah nilainya sendiri. Semuanya ditolak.</aside></section>
+
+<section class="i" data-t="Cara memulai">
+<h2 class="u">Empat langkah ke ujian pertama</h2>
+<div class="abs" style="left:120px;right:120px;top:300px;display:grid;grid-template-columns:repeat(4,1fr);gap:40px" id="lg"></div>
+<div class="abs u" style="--d:5;left:120px;right:120px;top:738px;background:var(--navy);color:#fff;border-radius:36px;padding:44px 56px;display:grid;grid-template-columns:330px 1fr 1fr 1fr;gap:44px;align-items:center"><h3>Yang perlu disiapkan sekolah</h3><p>Daftar NIS, nama, dan kelas siswa</p><p>Soal yang sudah ada, dalam Excel atau Word</p><p>HP, laptop, atau lab komputer dengan internet</p></div>
+<aside>Tawarkan pendampingan untuk satu kelas pertama. Batas sekali import: 500 siswa per file dan 200 soal per file. Data login semua siswa bisa diunduh setelah import, dan hanya tampil sekali, jadi ingatkan admin untuk menyimpannya.</aside></section>
+
+<section class="b" data-t="Penawaran">
+<h2 class="u">Minta penawaran untuk sekolah Anda</h2>
+<div class="abs u" style="--d:1;left:120px;top:270px;width:760px;display:grid;gap:46px"><div class="row" id="pak" style="gap:14px" role="tablist"></div><label class="sl"><div>Siswa aktif<b id="hso"></b></div><input type="range" id="hs" min="30" max="1000" step="10" value="300"></label>
+<ul style="padding-left:30px;display:grid;gap:12px"><li>Biaya dihitung dari jumlah siswa aktif</li><li>Semua fitur tersedia di setiap paket</li><li>Siswa lulus atau pindah cukup dinonaktifkan dan tidak dihitung</li><li>Jika langganan berakhir, nilai dan laporan tetap bisa dibuka</li></ul></div>
+<div class="abs sd wh" style="--d:2;left:980px;top:250px;width:820px;background:#fff;color:var(--ink);border-radius:44px;padding:60px 64px"><h3>Pesan untuk tim UjianKu</h3><p id="hm" style="margin-top:20px;font-size:38px;line-height:1.45;font-weight:600;min-height:220px"></p><p class="mut" style="margin-top:24px">Kirim ke <b id="hk" style="color:var(--ink)"></b></p><button class="bt np" id="hc" style="margin-top:28px;background:var(--blue);color:#fff">Salin pesan</button><hr style="border:0;border-top:3px solid var(--ice2);margin:36px 0"><h3>Mulai gratis selama {{trial_hari}} hari</h3><p class="mut" style="margin-top:8px">Untuk sampai {{trial_siswa}} siswa, tanpa bayar di awal.</p></div>
+<aside>Geser ke jumlah siswa sekolah ini, pilih masa langganan, lalu salin pesannya dan kirim ke kontak yang tertera. Nama sekolah diambil dari slide pertama. Kalau ditanya harga, sampaikan bahwa penawaran tertulis akan dikirim. Pembayaran dilakukan lewat transfer, lalu dikonfirmasi oleh tim kami.</aside></section>
+
+<section class="i" data-t="Tanya jawab">
+<h2 class="u">Yang biasanya ditanyakan sekolah</h2>
+<div class="tabs abs u np" style="--d:1;left:120px;top:250px;width:720px;gap:12px" role="tablist" id="faq"></div>
+<div class="abs sd np" id="faqs" style="--d:2;left:920px;top:250px;width:880px;height:650px;background:var(--navy);color:#fff;border-radius:40px;padding:64px"></div>
+<div class="pr abs" id="faqp" style="left:120px;right:120px;top:236px"></div>
+<aside>Klik pertanyaan yang muncul dari peserta. Jawaban tentang kecurangan sengaja jujur. Sekolah lebih percaya pada batas yang jelas daripada janji seratus persen.</aside></section>
+
+<section class="y" data-t="Penutup">
+<div class="abs" style="left:120px;top:104px;width:900px"><h1 class="u" style="font-size:116px">Mulai dari satu kelas dulu.</h1><p class="u" style="--d:1;margin-top:34px;font-size:38px;width:800px">Gratis {{trial_hari}} hari, sampai {{trial_siswa}} siswa.</p>
+<div class="u" style="--d:2;margin-top:64px" id="kon"></div></div>
+<div class="abs sd dkk" style="--d:2;left:1100px;top:104px;width:700px;background:var(--deep);color:#fff;border-radius:44px;padding:56px"><h3 id="sek2" style="font-size:42px"></h3><p class="mut" style="margin:10px 0 30px">Kita sepakati sekarang:</p><div style="display:grid;gap:20px"><label class="sm">Kelas percobaan<input class="fld" id="c1" placeholder="Misalnya X IPA 1" autocomplete="off"></label><label class="sm">Mata pelajaran<input class="fld" id="c2" placeholder="Misalnya Matematika" autocomplete="off"></label><label class="sm">Tanggal ujian pertama<input class="fld" id="c3" placeholder="Misalnya Senin, 11 Januari" autocomplete="off"></label></div></div>
+<div class="abs u row" style="--d:3;left:120px;top:850px;gap:22px;font-size:44px;font-weight:800;letter-spacing:-.03em"><img src="{{icon.png}}" alt="" width="112" height="112">UjianKu</div>
+<aside>Isi tiga kotak bersama peserta sebelum rapat selesai. Tujuannya pulang dengan satu kelas, satu mata pelajaran, dan satu tanggal. Isian hanya tersimpan di laptop ini.</aside></section>
+
+<div id="nav"><button id="pv" aria-label="Slide sebelumnya">Sebelumnya</button><button id="nx" aria-label="Slide berikutnya">Berikutnya</button><span id="ct" style="margin-left:14px"></span><button id="bo">Daftar slide</button><button id="bn">Catatan</button><button id="bf">Layar penuh</button></div><div id="bar"></div>
+</main>
+<div id="ov" role="dialog" aria-label="Daftar slide"></div><div id="nt" aria-live="polite"></div>
+<script>
+{
+// ================= YANG BOLEH ANDA UBAH =================
+const ATUR={
+  paket:['Semester','Tahunan'],
+  email:'admin@manggala-utama.id',
+  whatsapp:'', // misalnya '0812-0000-0000'
+  situs:'',    // misalnya 'www.contoh.id'
+}
+// ========================================================
+const $=i=>document.getElementById(i),IM={{images}},esc=s=>String(s).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';')
+const store={get(k){try{return localStorage.getItem('ujk-deck-'+k)||''}catch{return''}},set(k,v){try{localStorage.setItem('ujk-deck-'+k,v)}catch{}}}
+// tab umum: panah atas/bawah memindah pilihan
+function tabs(el,items,html,cb,cls='tab'){el.innerHTML=items.map((x,i)=>`<button class="${cls}" role="tab" data-i="${i}">${html(x)}</button>`).join('');const b=[...el.children],set=i=>{b.forEach((q,k)=>q.setAttribute('aria-selected',k===i));cb(items[i],i)};b.forEach((q,i)=>q.onclick=()=>set(i));el.onkeydown=e=>{const d={ArrowDown:1,ArrowUp:-1}[e.key];if(!d)return;e.preventDefault();const i=(b.indexOf(document.activeElement)+d+b.length)%b.length;b[i].focus();set(i)};set(0)}
+const rng=(id,f)=>{const e=$(id),g=()=>{e.style.setProperty('--p',(e.value-e.min)/(e.max-e.min)*100+'%');f()};e.addEventListener('input',g);g()}
+// --- slide 2
+const hit=()=>{const v=i=>+$('k'+i).value;[1,2,3,4].forEach(i=>$('k'+i+'o').textContent=v(i));const l=v(1)*v(2)*v(4),j=l*v(3)/60;$('jam').textContent=j<10?(Math.round(j*10)/10).toLocaleString('id-ID'):Math.round(j).toLocaleString('id-ID');$('jam').style.fontSize=j>=99.5?'250px':'290px';$('hari').textContent=`per semester, setara ${(Math.round(j/8*10)/10).toLocaleString('id-ID')} hari kerja penuh (8 jam).`;const u=l<=1400?20:l<=2800?40:80;$('krt').innerHTML='<i style="width:28px;height:38px;border-radius:4px;background:#fff"></i>'.repeat(Math.max(1,Math.round(l/u)));$('krtk').textContent=`${l.toLocaleString('id-ID')} lembar jawaban. Satu kertas mewakili ${u} lembar.`}
+;[1,2,3,4].forEach(i=>rng('k'+i,hit))
+// --- slide 3
+const show=(el,n,alt)=>el.innerHTML=`<img src="${IM[n]}" alt="${alt}" style="animation:pop .4s both">`
+tabs($('alur'),[['Susun soal','Ketik sendiri atau unggah dari Excel dan Word.','l-import2'],['Bagikan token','Tampilkan di proyektor. Siswa masuk dengan enam karakter.','l-token'],['Pantau ujian','Lihat siapa yang mengerjakan dan siapa yang selesai.','l-pantau4'],['Baca hasil','Rata-rata, ketuntasan, dan sebaran nilai sudah dihitung.','l-laporan']],x=>`<h3>${x[0]}</h3><p>${x[1]}</p>`,x=>show($('alurs'),x[2],'Layar '+x[0]))
+// --- slide 4: simulasi
+const Q=[{t:'Pilihan ganda',q:'Ibu kota Provinsi Sulawesi Selatan adalah …',o:['Manado','Makassar','Kendari','Palu'],k:1},{t:'Benar / Salah',q:'Pada tekanan 1 atm, air mendidih pada suhu 100 °C.',o:['Benar','Salah'],k:0},{t:'Isian singkat',q:'Hasil dari 12 × 12 adalah …',k:'144'}]
+let E,tm;const hp=$('hp'),mulai=()=>{clearInterval(tm);E={s:0,i:0,j:[null,null,null],g:[null,null,null],st:'Belum mulai',on:true,d:300,n:null};$('net').textContent='Putuskan internet';hpD();grD()}
+const benar=(j,i)=>j!=null&&(Q[i].o?j===Q[i].k:String(j).trim()===Q[i].k),jam=d=>`${String(d/60|0).padStart(2,'0')}.${String(d%60).padStart(2,'0')}`
+const kirim=()=>{if(E.on)E.g=[...E.j];grD();const s=hp.querySelector('.st');if(s)s.textContent=st()},st=()=>E.on?'Tersimpan':'Offline, jawaban aman'
+function grD(){const n=E.g.filter(x=>x!=null&&x!=='').length;$('gr').innerHTML=`<div class="row" style="justify-content:space-between"><p>Siswa contoh</p><p class="sm" style="font-weight:700;color:${E.st=='Selesai'?'var(--ok)':'var(--blue)'}">${E.st}</p></div><div><div style="height:18px;border-radius:9px;background:var(--ice);overflow:hidden"><div style="height:100%;width:${n/3*100}%;background:var(--blue);border-radius:9px;transition:width .4s"></div></div><p class="sm mut" style="margin-top:8px">${n} dari 3 soal terjawab</p></div><div class="row" style="justify-content:space-between;border-top:3px solid var(--ice);padding-top:18px"><p>Nilai</p><div style="font-size:76px;font-weight:800;line-height:1;letter-spacing:-.04em">${E.n==null?'–':E.n}</div></div>`}
+function hpD(){const h=(a,b)=>`<div class="top"><span>${a}</span><span>${b}</span></div>`
+if(E.s==0){hp.innerHTML=h('UjianKu','')+`<div class="card" style="margin-top:70px"><h3>Kuis percobaan</h3><p class="mut">3 soal, 5 menit</p><input id="tk" maxlength="6" placeholder="Token" aria-label="Token ujian" autocomplete="off"><p id="te" style="color:var(--bad);min-height:34px;font-size:22px"></p><button class="bt" id="go">Mulai ujian</button></div><p class="mut" style="text-align:center;font-size:22px">Simulasi</p>`
+ const go=()=>{if($('tk').value.trim().toUpperCase()!=='COBA12'){$('te').textContent='Token salah. Ketik COBA12.';return}E.s=1;E.st='Mengerjakan';tm=setInterval(()=>{E.d--;const c=$('clk');if(c)c.textContent=jam(E.d);if(E.d<=0)selesai()},1000);hpD();grD()};$('go').onclick=go;$('tk').onkeydown=e=>{if(e.key=='Enter')go()}}
+else if(E.s==1){const q=Q[E.i],a=E.j[E.i];hp.innerHTML=h(`<span class="st" style="color:var(--mut)">${st()}</span>`,`<span id="clk">${jam(E.d)}</span>`)+`<div class="card"><div class="top" style="color:var(--mut)"><span>Soal ${E.i+1} dari 3</span><span>${q.t}</span></div><p style="font-weight:700;font-size:28px">${q.q}</p>${q.o?q.o.map((o,k)=>`<button class="op ${a===k?'on':''}" data-k="${k}"><i>${q.o.length>2?'ABCD'[k]:o[0]}</i>${o}</button>`).join(''):`<input id="isi" inputmode="numeric" aria-label="Jawaban" placeholder="Jawaban" value="${esc(a||'')}" autocomplete="off">`}</div><div style="display:grid;gap:12px;margin-top:auto;grid-template-columns:${E.i?'.8fr 1fr':'1fr'}">${E.i?'<button class="bt w" id="bk" style="border:2.5px solid #c7d6f2">Kembali</button>':''}<button class="bt" id="lj">${E.i<2?'Berikutnya':'Kumpulkan'}</button></div>`
+ hp.querySelectorAll('.op').forEach(b=>b.onclick=()=>{E.j[E.i]=+b.dataset.k;hpD();kirim()});const f=$('isi');if(f)f.oninput=()=>{E.j[E.i]=f.value||null;kirim()};if($('bk'))$('bk').onclick=()=>{E.i--;hpD()}
+ $('lj').onclick=()=>{if(E.i<2){E.i++;hpD()}else if(!E.on){const s=hp.querySelector('.st');s.textContent='Sambungkan internet dulu';s.style.color='var(--bad)'}else selesai()}}
+else hp.innerHTML=h('UjianKu','')+`<div class="card" style="margin-top:110px;text-align:center;justify-items:center"><svg width="92" height="92" viewBox="0 0 92 92" aria-hidden="true"><circle cx="46" cy="46" r="44" fill="#d9f3e5"/><path d="M27 47l13 13 26-28" fill="none" stroke="#0f7a4b" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"/></svg><h3>Jawaban terkirim</h3><div style="font-size:104px;font-weight:800;line-height:1;letter-spacing:-.05em">${E.n}</div><p class="mut">${E.j.filter(benar).length} dari 3 jawaban benar</p></div>`}
+const selesai=()=>{clearInterval(tm);E.on=true;$('net').textContent='Putuskan internet';E.g=[...E.j];E.s=2;E.st='Selesai';E.n=Math.round(E.j.filter(benar).length/3*100);hpD();grD()}
+$('net').onclick=()=>{if(E.s==2)return;E.on=!E.on;$('net').textContent=E.on?'Putuskan internet':'Sambungkan lagi';if(E.s==1)kirim()};$('ulang').onclick=mulai;mulai()
+// --- slide 5
+const OP=['Newton','Joule','Pascal','Watt'],NM=['Ani','Fajar','Citra'];let ur=[[0,1,2,3],[3,1,2,0],[2,0,3,1]]
+$('tiga').innerHTML=NM.map((n,i)=>`<div class="u" style="--d:${i+1};background:#fff;border-radius:40px;padding:36px"><div class="row" style="justify-content:space-between;margin-bottom:18px"><h3>${n}</h3><p class="sm mut">Pilihan ganda</p></div><p style="font-weight:700;margin-bottom:20px;font-size:30px">Satuan gaya dalam SI adalah …</p><div class="u3" style="position:relative;height:368px"></div></div>`).join('')
+const U=[...document.querySelectorAll('.u3')];U.forEach(u=>u.innerHTML=[0,1,2,3].map(p=>`<div class="abs" style="left:0;top:${p*93+17}px;width:44px;font-size:28px;font-weight:800;text-align:center">${'ABCD'[p]}</div>`).join('')+OP.map((o,k)=>`<div class="op abs ${k?'':'hit'}" style="left:60px;right:0;top:0;width:auto;height:78px;font-size:29px;transition:transform .55s cubic-bezier(.2,.9,.25,1)">${o}</div>`).join(''))
+const ltk=()=>U.forEach((u,i)=>[...u.querySelectorAll('.op')].forEach((o,k)=>o.style.transform=`translateY(${ur[i].indexOf(k)*93}px)`));ltk()
+$('acak').onclick=()=>{const sf=()=>{const a=[0,1,2,3];for(let i=3;i;i--){const j=Math.random()*(i+1)|0;[a[i],a[j]]=[a[j],a[i]]}return a};const lama=ur.map(String);do ur=[sf(),sf(),sf()];while(new Set(ur.map(a=>a.indexOf(0))).size<3||ur.some((a,i)=>String(a)==lama[i]));ltk()}
+// --- slide 6
+let pl=0,lg=[];const cur=$('cur'),cD=m=>{cur.innerHTML=`<div style="position:absolute;inset:0;padding:40px 54px;color:var(--ink)"><div class="row" style="justify-content:space-between"><h3>Kuis Gerak Lurus</h3><p class="sm" style="font-weight:700;color:${pl?'var(--bad)':'var(--mut)'}">Pelanggaran ${pl} dari 3</p></div><div style="background:#fff;border-radius:24px;padding:28px 32px;margin-top:24px"><p style="font-weight:700;margin-bottom:16px;font-size:28px">Satuan gaya dalam SI adalah …</p><div style="display:grid;gap:9px">${OP.map((o,i)=>`<div class="op ${i?'':'on'}" style="min-height:58px"><i>${'ABCD'[i]}</i>${o}</div>`).join('')}</div></div></div>`+(m?`<div style="position:absolute;inset:0;background:#07123ce0;display:grid;place-items:center;animation:pop .25s both"><div style="background:#fff;color:var(--ink);border-radius:32px;padding:46px 54px;width:660px;text-align:center"><h3 style="font-size:44px">${m[0]}</h3><p class="mut" style="margin-top:12px">${m[1]}</p>${pl<3?'<button class="bt" id="ok" style="margin-top:28px">Kembali ke ujian</button>':''}</div></div>`:'');if($('ok'))$('ok').onclick=()=>cD()},cat=x=>{lg.unshift(new Date().toLocaleTimeString('id-ID',{hour:'2-digit',minute:'2-digit',second:'2-digit'})+'  '+x);$('log').innerHTML='Catatan guru<br>'+lg.slice(0,1).map(esc).join('')}
+$('tab').onclick=()=>{if(pl>=3)return;pl++;cat(pl<3?`Pindah tab, pelanggaran ke-${pl}`:'Pindah tab, pelanggaran ke-3. Dikumpulkan otomatis');cD([['Kamu meninggalkan ujian','Kejadian ini tercatat dan terlihat oleh guru.'],['Peringatan terakhir','Sekali lagi, jawabanmu dikumpulkan otomatis.'],['Ujian dihentikan','Jawaban yang sudah tersimpan telah dikumpulkan.']][pl-1]);if(pl==3){$('tab').disabled=$('salin').disabled=true}}
+$('salin').onclick=()=>{cat('Mencoba menyalin soal, diblokir');cD(['Salin diblokir','Percobaan ini dicatat, tetapi tidak dihitung sebagai pelanggaran.'])}
+$('cu').onclick=()=>{pl=0;lg=[];$('tab').disabled=$('salin').disabled=false;$('log').innerHTML='Catatan guru<br>Belum ada kejadian';cD()};$('cu').onclick()
+// --- slide 7
+const HS=[[47.2,68.7,'Progres tiap siswa','Terlihat berapa soal yang sudah dijawab, tanpa perlu berkeliling kelas.'],[62.8,68.7,'Sisa waktu','Dihitung oleh server, jadi mengubah jam di HP tidak berpengaruh. Guru bisa menambah waktu untuk siswa tertentu.'],[87.7,68.7,'Pelanggaran','Jumlah pindah tab atau keluar layar penuh, per siswa.'],[93,54,'Perlu perhatian','Siswa yang melanggar atau tidak aktif dikumpulkan di sini, jadi guru tahu siapa yang perlu didatangi.']]
+$('pant').insertAdjacentHTML('beforeend',HS.map((h,i)=>`<button class="hs abs" aria-label="${h[2]}" style="left:${h[0]}%;top:${h[1]}%;width:46px;height:46px;margin:-23px;border-radius:50%;background:#ffb52e;border:6px solid #fff;box-shadow:0 6px 20px #0006;transition:transform .2s"></button>`).join(''));const hb=[...document.querySelectorAll('.hs')],hset=i=>{hb.forEach((b,k)=>{b.style.transform=k==i?'scale(1.25)':'';b.style.background=k==i?'#1553d6':'#ffb52e'});$('pk').innerHTML=`<h3 style="font-size:42px">${HS[i][2]}</h3><p style="margin-top:12px" class="mut">${HS[i][3]}</p>`};hb.forEach((b,i)=>b.onclick=()=>hset(i));hset(0)
+// --- slide 8
+const pil=(o,k)=>`<div style="display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:32px">${o.map((x,i)=>`<div class="op ${i==k?'on':''}" style="font-size:28px;min-height:76px"><i>${o.length>2?'ABCD'[i]:x[0]}</i>${x}</div>`).join('')}</div>`
+tabs($('tipe'),[['Pilihan ganda',1,'Hasil dari 2(x + 3) − x adalah …',pil(['x + 6','x + 3','3x + 6','2x + 6'],0)],['Benar / Salah',1,'Kecepatan adalah besaran vektor.',pil(['Benar','Salah'],0)],['Isian singkat',1,'Bilangan di atas garis pecahan disebut …','<div style="margin-top:32px;border:3px solid var(--blue);border-radius:18px;padding:20px 26px;font-size:32px;font-weight:700;width:520px">pembilang</div>'],['Menjodohkan',1,'Pasangkan pecahan dengan bentuk desimalnya.',`<div style="margin-top:28px;display:grid;gap:12px;width:640px">${[['1/2','0,5'],['1/4','0,25'],['3/4','0,75']].map(a=>`<div class="row" style="gap:0"><div class="op" style="width:200px;justify-content:center;font-size:28px">${a[0]}</div><div style="flex:1;height:4px;background:var(--blue)"></div><div class="op on" style="width:200px;justify-content:center;font-size:28px">${a[1]}</div></div>`).join('')}</div>`],['Esai',0,'Jelaskan perbedaan jarak dan perpindahan disertai contoh.','<p class="mut" style="margin-top:26px;width:920px">Guru menilai lewat antrean: baca jawaban, bandingkan dengan jawaban model, tekan angka nilai, lanjut ke siswa berikutnya. Nama siswa bisa disembunyikan agar penilaian lebih adil.</p>']],x=>`<h3>${x[0]}</h3>`,x=>$('tipes').innerHTML=`<p class="sm" style="font-weight:700;color:${x[1]?'var(--ok)':'#8a5200'}">${x[1]?'Dinilai otomatis':'Dinilai guru'}</p><h3 style="font-size:42px;margin-top:14px">${x[2]}</h3>${x[3]}`)
+// --- slide 9
+const NL=[40,52,56,64,68,72,80,80,84,84,84,88,88,88,92,92,96,100,100]
+rng('kkm',()=>{const k=+$('kkm').value,t=NL.filter(x=>x>=k).length,av=NL.reduce((a,b)=>a+b)/NL.length;$('kkmo').textContent=k;$('ang').innerHTML=[['Rata-rata',av.toFixed(1).replace('.',',')],['Tuntas',`${t} dari ${NL.length}`],['Tertinggi',100],['Terendah',40]].map(a=>`<div><p class="sm mut">${a[0]}</p><div style="font-size:58px;font-weight:800;letter-spacing:-.04em;line-height:1.15;white-space:nowrap">${a[1]}</div></div>`).join('')
+const W=1040,x=v=>(v-37)/66*W,c={};$('grf').innerHTML=NL.map(v=>{c[v]=(c[v]||0)+1;return`<div class="abs" style="left:${x(v)-23}px;bottom:${52+(c[v]-1)*56}px;width:46px;height:46px;border-radius:50%;background:${v>=k?'var(--blue)':'#ffffff'};border:5px solid ${v>=k?'var(--blue)':'#8a5200'};transition:background .2s"></div>`}).join('')+`<div class="abs" style="left:0;right:0;bottom:40px;height:4px;background:var(--ink)"></div>`+[40,50,60,70,80,90,100].map(v=>`<div class="abs sm mut" style="left:${x(v)-40}px;width:80px;text-align:center;bottom:-2px">${v}</div>`).join('')+`<div class="abs" style="left:${x(k-.5)-2}px;top:40px;bottom:40px;width:5px;background:var(--yel)"></div><div class="abs sm" style="left:${x(k-.5)-80}px;top:0;width:160px;text-align:center;font-weight:800">KKM ${k}</div><div class="abs sm mut" style="left:0;top:0">Satu titik, satu siswa</div>`;$('rem').textContent=t==NL.length?'Semua siswa tuntas':`${NL.length-t} siswa siap masuk remedial`})
+// --- slide 10
+const lap=n=>`<div class="lap" style="width:820px;margin-left:10px;animation:pop .4s both"><div class="s"><img src="${IM[n]}" alt=""></div></div>`
+tabs($('per'),[['Kepala sekolah dan admin','Gambaran seluruh sekolah',['Rata-rata nilai dan ketuntasan semua kelas dalam satu layar','Jadwal ujian semua guru terlihat di satu kalender','Akun siswa dibuat sekaligus dari Excel'],lap('l-admin')],['Guru','Waktu kembali untuk mengajar',['Soal objektif dinilai tanpa koreksi manual','Bank soal bisa dibagikan dengan guru lain di sekolah','Remedial dibuat dari ujian yang sama dengan satu tombol'],lap('l-koreksi')],['Siswa','Cukup HP dan token',['Dikerjakan di browser, tidak perlu memasang aplikasi','Jawaban tersimpan sendiri, bisa dilanjutkan bila terputus','Nilai muncul di akun setelah dirilis guru'],`<div class="row" style="gap:44px;margin-left:70px;animation:pop .4s both">${['p-q3b','p-nilai-detail'].map(n=>`<div class="fon" style="width:340px;padding:11px;border-radius:52px"><div class="s" style="border-radius:42px;padding-top:26px"><img src="${IM[n]}" alt=""></div></div>`).join('')}</div>`]],x=>x[0],x=>{$('pert').innerHTML=`<h3 style="font-size:52px">${x[1]}</h3><ul style="margin-top:32px;padding-left:32px;display:grid;gap:20px">${x[2].map(q=>`<li>${q}</li>`).join('')}</ul>`;$('perg').innerHTML=x[3]},'bt pil')
+// --- slide 12
+$('lg').innerHTML=[['Daftarkan sekolah','Masa uji coba langsung aktif, tanpa menunggu persetujuan.'],['Masukkan siswa','Unggah Excel. Akun dan kata sandi awal dibuat otomatis.'],['Masukkan soal','Unggah dari template, periksa pratinjau, simpan.'],['Terbitkan ujian','Pilih kelas dan jadwal, lalu bagikan token.']].map((a,i)=>`<div class="u" style="--d:${i+1}"><div class="row" style="gap:20px"><div style="flex:none;width:92px;height:92px;border-radius:50%;background:var(--blue);color:#fff;display:grid;place-items:center;font-size:46px;font-weight:800">${i+1}</div>${i<3?'<div style="flex:1;height:6px;border-radius:3px;background:var(--ice2);margin-right:-20px"></div>':''}</div><h3 style="margin-top:32px;font-size:40px">${a[0]}</h3><p class="mut" style="margin-top:10px">${a[1]}</p></div>`).join('')
+// --- slide 13
+let pk=ATUR.paket.at(-1);const hg=()=>{const n=(+$('hs').value).toLocaleString('id-ID'),k=$('sek').value.trim();$('hso').textContent=n;$('hc').textContent='Salin pesan';$('hm').textContent=`Halo tim UjianKu, ${k?'kami dari '+k:'sekolah kami'} ingin meminta penawaran untuk ${n} siswa aktif, paket ${pk}.`};tabs($('pak'),ATUR.paket,x=>x,x=>{pk=x;hg()},'bt pil');$('pak').lastChild.click();rng('hs',hg);$('hk').textContent=ATUR.whatsapp?'WhatsApp '+ATUR.whatsapp:ATUR.email
+$('hc').onclick=async()=>{const t=$('hm').textContent;let ok=false;try{await navigator.clipboard.writeText(t);ok=true}catch{const a=document.createElement('textarea');a.value=t;document.body.append(a);a.select();ok=document.execCommand('copy');a.remove()}$('hc').textContent=ok?'Tersalin':'Gagal, salin manual'}
+// --- slide 14
+const F=[['Bagaimana kalau internet putus saat ujian?','Siswa tetap mengerjakan. Jawaban disimpan di perangkat dan terkirim otomatis saat tersambung lagi. Halaman yang tertutup bisa dibuka kembali dan dilanjutkan dari soal terakhir.'],['Apakah siswa benar-benar tidak bisa curang?','Tidak ada sistem di browser yang bisa menjamin itu. UjianKu mengacak soal, mencatat pindah tab, dan mengumpulkan otomatis di batas pelanggaran. Di iPhone, layar penuh tidak didukung, jadi hanya perpindahan aplikasi yang terdeteksi. Pengawas kelas tetap berperan.'],['Bagaimana kalau tidak semua siswa punya HP?','Ujian bisa dikerjakan di laptop atau lab komputer secara bergantian. Guru mengatur rentang mulai dan selesai, sedangkan durasi dihitung per siswa.'],['Siapa yang menilai esai?','Guru. UjianKu menyiapkan antrean jawaban, menampilkan jawaban model di sampingnya, dan menghitung nilai akhirnya.'],['Kalau berhenti berlangganan, data hilang?','Tidak langsung. Ada masa tenggang 7 hari. Setelah itu ujian baru tidak bisa diterbitkan, tetapi nilai, laporan, dan unduhan tetap bisa dibuka.'],['Siswa lupa kata sandi saat ujian?','Admin sekolah mengatur ulang dari menu Siswa, lalu memberikan kata sandi barunya.']]
+tabs($('faq'),F,x=>`<h3 style="font-size:31px">${x[0]}</h3>`,x=>$('faqs').innerHTML=`<h3 style="font-size:50px;animation:up .4s both">${x[0]}</h3><p style="margin-top:32px;font-size:35px;line-height:1.5;color:#dfe8ff;animation:up .4s .06s both">${x[1]}</p>`)
+$('faqp').innerHTML=`<div style="display:grid;grid-template-columns:1fr 1fr;gap:44px 80px">${F.map(x=>`<div><h3>${x[0]}</h3><p class="mut sm" style="margin-top:8px">${x[1]}</p></div>`).join('')}</div>`
+// --- penutup & isian
+$('kon').innerHTML='<p class="mut">Hubungi kami</p>'+[ATUR.whatsapp&&'WhatsApp '+ATUR.whatsapp,ATUR.email,ATUR.situs].filter(Boolean).map(x=>`<p style="font-size:44px;font-weight:800;letter-spacing:-.02em">${esc(x)}</p>`).join('')
+const nama=()=>{$('sek2').textContent=$('sek').value.trim()||'Rencana uji coba';hg()};for(const i of['sek','c1','c2','c3']){$(i).value=store.get(i);$(i).addEventListener('input',()=>{store.set(i,$(i).value);nama()})}nama()
+// --- navigasi
+const SC=[...document.querySelectorAll('section')],stg=$('stage');let at=-1,win=null
+const pas=()=>{const d=document.documentElement,k=Math.min(d.clientWidth/1920,d.clientHeight/1080);stg.style.transform=`scale(${k}) translate(-50%,-50%)`};addEventListener('resize',pas);pas()
+const cn=()=>SC[at].querySelector('aside').textContent
+const ke=(i,h=1)=>{i=Math.max(0,Math.min(SC.length-1,i));if(i===at)return;SC.forEach((s,k)=>{s.classList.toggle('on',k===i);s.inert=k!==i});at=i;$('ct').textContent=`${i+1} dari ${SC.length}  ·  ${SC[i].dataset.t}`;$('bar').style.width=(i+1)/SC.length*100+'%';$('bar').classList.toggle('dk',SC[i].classList.contains('y'));$('pv').disabled=!i;$('nt').innerHTML=`<b>Catatan pembicara</b>`;$('nt').append(cn());[...$('ov').children].forEach((b,k)=>b.classList.toggle('cur',k===i));if(h)try{history.replaceState(null,'','#s'+(i+1))}catch{}}
+$('ov').innerHTML=SC.map((s,i)=>`<button data-i="${i}"><small>Slide ${i+1}</small>${s.dataset.t}</button>`).join('');$('ov').onclick=e=>{const b=e.target.closest('button');if(b)ke(+b.dataset.i);$('ov').classList.remove('on')}
+const fs=()=>{document.fullscreenElement?document.exitFullscreen():document.documentElement.requestFullscreen?.().catch(()=>{})}
+$('pv').onclick=()=>ke(at-1);$('nx').onclick=()=>ke(at+1);$('bo').onclick=()=>$('ov').classList.toggle('on');$('bn').onclick=()=>$('nt').classList.toggle('on');$('bf').onclick=fs
+addEventListener('keydown',e=>{const f=e.target;if(e.key==='Escape'){$('ov').classList.remove('on');$('nt').classList.remove('on');f.blur?.();return}
+ if(f.matches?.('input')&&!/^Page/.test(e.key)||e.ctrlKey||e.metaKey||e.altKey)return;const k=e.key.toLowerCase()
+ if(k==='arrowright'||k==='pagedown'||(k===' '&&!f.matches?.('button')))ke(at+1);else if(k==='arrowleft'||k==='pageup')ke(at-1);else if(k==='home')ke(0);else if(k==='end')ke(99);else if(k==='f')fs();else if(k==='o')$('bo').click();else if(k==='n')$('bn').click();else return;e.preventDefault()})
+let hd;const lihat=()=>{$('nav').classList.add('sh');clearTimeout(hd);hd=setTimeout(()=>$('nav').classList.remove('sh'),2200)};addEventListener('pointermove',lihat);addEventListener('pointerdown',lihat)
+let tx=null;addEventListener('touchstart',e=>{tx=e.target.matches('input')?null:[e.touches[0].clientX,e.touches[0].clientY]},{passive:true});addEventListener('touchend',e=>{if(!tx)return;const d=e.changedTouches[0].clientX-tx[0],y=e.changedTouches[0].clientY-tx[1];if(Math.abs(d)>70&&Math.abs(d)>2*Math.abs(y))ke(at+(d<0?1:-1))},{passive:true})
+const dr=()=>{const m=/^#s(\d+)$/.exec(location.hash);ke(m?m[1]-1:0,0)};addEventListener('hashchange',dr);dr();lihat()
+}
+</script></body></html>
